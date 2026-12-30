@@ -5,6 +5,7 @@ import womenLawsIcon from "../assets/logo/laws&rights.png"
 import pinkHealthIcon from "../assets/logo/healths.png"
 import eFirIcon from "../assets/logo/note.png"
 import communityIcon from "../assets/logo/communities.png"
+import downloadImpactIcon from "../assets/logo/Download Icon.png"
 
 import image1 from "../assets/home/1fourth.png"
 import image2 from "../assets/home/2fourth.png"
@@ -60,6 +61,12 @@ export const homeImpactItems = [
   { title: "Community Awareness", icon: communityIcon },
   { title: "Access to Rights", icon: eFirIcon },
   { title: "Health & Wellbeing", icon: pinkHealthIcon },
+  {
+    title: "Download Impact Report",
+    icon: downloadImpactIcon,
+    downloadUrl: "/PINK SHAKTI IMPACT REPORT.pdf",
+    downloadName: "PINK SHAKTI IMPACT REPORT.pdf",
+  },
 ]
 
 export const homeGalleryItems = [

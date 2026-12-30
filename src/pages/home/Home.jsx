@@ -51,7 +51,8 @@ function Home() {
     "Women's Safety": t("home.impactItems.womenSafety", { defaultValue: "Women's Safety" }),
     "Community Awareness": t("home.impactItems.communityAwareness", { defaultValue: "Community Awareness" }),
     "Access to Rights": t("home.impactItems.accessToRights", { defaultValue: "Access to Rights" }),
-    "Health & Wellbeing": t("home.impactItems.healthWellbeing", { defaultValue: "Health & Wellbeing" })
+    "Health & Wellbeing": t("home.impactItems.healthWellbeing", { defaultValue: "Health & Wellbeing" }),
+    "Download Impact Report": t("home.impactItems.downloadImpactReport", { defaultValue: "Download Impact Report" })
   }
 
   return (
@@ -204,33 +205,54 @@ function Home() {
                 </motion.h2>
               </div>
 
-              <div className="grid grid-cols-2 gap-6 sm:grid-cols-4 lg:flex lg:flex-1 lg:items-center lg:justify-around lg:gap-0">
-                {homeImpactItems.map((item, index) => (
-                  <motion.div
-                    variants={fadeInUp}
-                    whileHover={{ y: -8 }}
-                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                    key={item.title}
-                    className={`group flex flex-1 cursor-pointer flex-col items-center justify-center px-2 text-center lg:px-4 ${index !== 0 ? "lg:border-l lg:border-pink-200/80" : ""
-                      }`}
-                  >
+              <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-5 lg:flex lg:flex-1 lg:items-center lg:justify-around lg:gap-0">
+                {homeImpactItems.map((item, index) => {
+                  const content = (
+                    <>
+                      <motion.div
+                        whileHover={{ scale: 1.08 }}
+                        transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                        className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-sm border border-pink-100 p-3 sm:h-[72px] sm:w-[72px] sm:p-3.5 transition-shadow duration-300 group-hover:shadow-md"
+                      >
+                        <img
+                          src={item.icon}
+                          alt={item.title}
+                          className="relative z-10 h-full w-full object-contain"
+                        />
+                      </motion.div>
+                      {/* Animated Number/Text Hover */}
+                      <span className="mt-3 text-xs font-bold text-[#102849] transition-colors duration-300 group-hover:text-[#e60067] sm:text-[13px] lg:text-[13px] xl:text-[13.5px] lg:whitespace-nowrap">
+                        {impactTranslations[item.title] || item.title}
+                      </span>
+                    </>
+                  );
+
+                  const itemClasses = `group flex flex-1 cursor-pointer flex-col items-center justify-center px-2 text-center lg:px-2.5 xl:px-3 ${
+                    index !== 0 ? "lg:border-l lg:border-pink-200/80" : ""
+                  }`;
+
+                  return (
                     <motion.div
-                      whileHover={{ scale: 1.08 }}
+                      variants={fadeInUp}
+                      whileHover={{ y: -8 }}
                       transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                      className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-sm border border-pink-100 p-3 sm:h-[72px] sm:w-[72px] sm:p-3.5 transition-shadow duration-300 group-hover:shadow-md"
+                      key={item.title}
+                      className={itemClasses}
                     >
-                      <img
-                        src={item.icon}
-                        alt={item.title}
-                        className="relative z-10 h-full w-full object-contain"
-                      />
+                      {item.downloadUrl ? (
+                        <a
+                          href={item.downloadUrl}
+                          download={item.downloadName}
+                          className="flex flex-col items-center justify-center w-full"
+                        >
+                          {content}
+                        </a>
+                      ) : (
+                        content
+                      )}
                     </motion.div>
-                    {/* Animated Number/Text Hover */}
-                    <span className="mt-3 text-xs font-bold text-[#102849] transition-colors duration-300 group-hover:text-[#e60067] sm:text-sm lg:text-[0.95rem]">
-                      {impactTranslations[item.title] || item.title}
-                    </span>
-                  </motion.div>
-                ))}
+                  );
+                })}
               </div>
             </motion.div>
           </div>
